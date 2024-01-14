@@ -1,5 +1,5 @@
 Welcome to the Shlang-Rust wiki!
-
+Shlang is a simple dynamically typed language made initialy to learn langdev
 Shlang originally started as dumbSyth
 Syth is my dream programing language but as i never had made a language before i couldnt make good design decisions, so i decided to actually make a language.
 
