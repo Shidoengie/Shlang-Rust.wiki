@@ -41,3 +41,4 @@ typeof(var a = 1)   # "void"
 - `tan(val)` returns the tangent of a number
 - `sin(val)` returns the sine of a number
 - `cos(val)` returns the cosine of a number
+- `import_var(path,val)` opens the file and returns the specified variable
