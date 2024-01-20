@@ -1,5 +1,7 @@
 Shlang has a expression based syntax therefore evrerything is an expression
 
+The interpreter will at first look for a main function if it finds it it will execute it
+
 ## Variables
 Variables are a way of storing values in named containers, can be declared using `var`, as shlang is dynamic it doesnt have type annotation.
 ```swift
@@ -165,7 +167,7 @@ else{
     ":("
 };
 ```
-
+```
 
 ## Do expressions
 Do blocks are expressions with blocks that immidately execute, think of like this a `if true`
