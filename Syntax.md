@@ -35,13 +35,13 @@ In shlang you can use `and`,`or`,`not` or `&`,`|`,`!` for boolean algebra.
 ```
 ## Nothing
 Shlang has 2 types of nothing `void` and `null`, `null` can be assigned to variables while `void` cant.
-## Custom data types
-User definable data types can be created using the `struct` block
+## Structs
+Structs are user definable data types
 ```swift
 struct foo {
     var msg;
-    func hello(){
-        println(hi);
+    func hello(self){
+        println(self.msg);
     }
 }
 ```
@@ -50,6 +50,8 @@ Each struct field can be accessed using `.`
 foo.msg = "hello world!";
 foo.hello();
 ```
+Note: The first argument of a struct will always be the reference to that struct, it is recomended to name it `self`
+
 To construct the struct ie: making a new instance of that struct you use the `new` keyword
 ```swift
 var new_foo = new foo{msg:1};
@@ -63,11 +65,10 @@ var new_foo = new foo{};
 To construct a struct inside of itself you pass in `Self` in the struct name
 ```swift
 struct foo {
-    var msg;
-    func hello(){
+    func hello(self){
         println(hi);
     }
-    func make(_msg){
+    func make(self,_msg){
         return new Self{msg:_msg};
     }
 }
