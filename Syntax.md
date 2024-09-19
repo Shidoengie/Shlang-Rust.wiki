@@ -1,5 +1,5 @@
 
-### Expressions and implicit returns
+## Expressions and implicit returns
 
 In Shlang everything is a expression as such theres a way of returning from a block.
 
@@ -25,9 +25,32 @@ var foo = do {
 Implicit returns can be used in variable assignment and binary ops
 
 ```swift
-print("hi"+if true {"a"} else {"b"})
+print("hi" + if true {"a"} else {"b"})
 ```
 
+## Void expressions / Statements
+
+In Shlang when something should not be used in an expression like declaring a variable it will return `void`, void cannot be used in essentially any context where a value of an expression is required, as such there exists no keyword to declare `void`.
+
+Void cannot be returned or used as value to assign to a variable.
+
+The following expressions will result in an error:
+
+```swift
+var a = var b = 10;
+
+var c = a = 10;
+
+var d = struct Foo{};
+
+var e = func bar(){};
+
+func fizz(){
+    return var f = 10;
+}
+```
+
+All declarations and assignments will return void.
 ## Comments
 
 Coments are lines of code that are used for documentation, and are completly ignored.
@@ -51,7 +74,6 @@ or
 weeee
 */
 ```
-
 
 ## Variables
 
@@ -86,15 +108,25 @@ Numbers can also be seperated with `_` for clarity
 
 Strings are a way of representing text
 
+Strings are made by putting quotes arround what you want to say like so:
+
 ```swift
 "heyo!"
 ```
 
-Strings can be multiline aswell
+Strings in shlang can also be made using single quotes like this:
 
-```swift
-"hey hey 
-hey!"
+```js
+'hello!'
+```
+
+And they can also span multiple lines:
+
+```rust
+"
+hello
+world!
+"
 ```
 
 And each character can be indexed
@@ -139,6 +171,279 @@ var a = null;
 var b = a ?? 20;
 ```
 
+## Do expressions
+
+Do blocks are expressions that evaluate a codeblock.
+
+```swift
+var num = do {
+    var inserted = input();
+    str_to_num(inserted)
+};
+```
+
+## Functions and closures
+
+### Functions
+
+
+Functions are a way of storing units of code that perform something given some data and give some data back
+
+You can define a function by giving a name after `func`
+
+```swift
+func foo(bar){
+    ...
+}
+```
+
+
+Functions are called by giving parameters after parentheses like so `foo()`
+
+Functions can also be annonymous
+
+```swift
+var foo = func (bar){
+    ...
+};
+```
+
+If you dont return anything just like a block the value of the call will be `null`
+
+If a function is declared on the top scope of the program then it will be able to be hoisted/called before declaration
+
+```swift
+if __name == "main"{
+    main()
+}
+func main(){
+    ...
+}
+```
+
+*Note: This is an example of the main function pattern*
+
+### Return
+
+The `return` keyword is used to return values from functions.
+
+```swift
+func foo() {
+    return 1;
+}
+```
+
+Appon a return all other code will be ignored
+
+### Closures
+
+Normally functions are *dynamically* scoped meaning undesired behavior like this can happen
+
+```swift
+var a = 10;
+
+func test() {
+    println(a);
+}
+test(); // prints 10
+func main(){
+    var a = 20;
+    test(); // prints 20 
+}
+main()
+```
+
+And to fix it you can use closures.
+```swift
+var a = 10;
+
+func test() {
+    println(a);
+}
+test(); // prints 10
+func main(){
+    var a = 20;
+    test(); // prints 10
+}
+main()
+```
+
+Closures capture their scope and instead of accessing the current call scope it will access the captured scope.
+
+Closures are declared like so `$(args){...}` or like so `$(args) ...`
+
+```swift
+var a = $(inc) {
+    return PI*inc;
+};
+
+var double = $(num) num * 2;
+```
+
+Closures work by copying the captured scope and then storing a reference to that so you could build a incrementor with just closures
+
+```swift
+func counter(){
+    var tally = 0;
+    return $() {
+        tally += 1;
+        tally
+    }
+}
+var inc = counter();
+func main(){
+    println(
+        inc(),
+        inc(),
+        inc()
+    ); // Prints: 1 2 3
+
+}
+main();
+```
+
+However 2 different closures in the same scope will not share the same reference to that scope instead each will have its own copy
+
+```swift
+func next() {
+    var d = 0;
+    
+    var a = $() {
+        d += 1;
+        return d;
+    }
+
+    var b = $() {
+        d += 1;
+        return d;
+    }
+
+    return [a, b]
+}
+
+func main(){
+    var pair = next();
+    var a = pair[0];
+    var b = pair[1];
+    println(a(), b()); //prints 1 1
+}
+
+main()
+```
+
+
+When returning functions or declaring a function outside of the top scope it will get turned into a closure
+
+```swift
+
+func a(){
+    func c(){
+        ...
+    }   //becomes closure
+}
+
+func b(){
+    return a; //becomes closure
+}
+
+```
+
+## Lists
+
+Lists are a collection of values surrounded by brackets and seperate with commas
+
+```swift
+var a = [1,2,4]
+```
+
+## If expressions
+
+Ifs are expressions which their block will only be evaluated if a condition is true.
+
+Since if is an expression you can use it in assignment/declaration, turning it into a sort of ternary expression 
+
+```swift
+var inp = input();
+var stuff = if inp == "hey" {"heyo!"} else {":("};
+```
+
+you can chain ifs with `else if`
+
+```swift
+var inp = input();
+var stuff = if inp == "hey"{
+    "heyo!"
+} 
+else if inp == "ahoy"{
+    "arggggggg"
+}
+else {
+    ":("
+};
+```
+
+## Loops
+
+Loops are expressions that will continually evaluate a block
+there are 3 types of loops, `while` loops, infinite loops with `loop` and `for` loops
+
+### Break and Continue
+
+`break` and `continue` allow to control the flow of execution of a loop
+
+- `break` stops the loop
+- `continue` continues to the next iteration of the loop ignoring all other code
+    *Note: using returns or implicit returns will have the same effect as break*
+
+### While
+
+This loop will run while a condition is true.
+
+```swift
+var a = 0;
+while a < 10 {
+    a += 1;
+    print(a);
+}
+```
+
+### Loop
+
+This loop will run forever.
+
+```rs
+loop {
+    print("hi");
+}
+```
+
+### For
+
+For loops work by iterating each item over a list
+
+```swift
+for i in ["a","b","v"]{
+    print(i); // Prints: abv 
+}
+```
+
+you can also use the `range()` function for a loop with a range of iterations
+
+```swift
+for i in range(10){
+    print(i); 
+    print(" "); // Prints: 0 1 2 3 4 5 6 7 8 9
+}
+
+for i in range(10,20){
+    print(i); 
+    print(" "); // Prints: 10 11 12 13 14 15 16 17 18 19
+}
+for i in range(10,20,2){
+    print(i); 
+    print(" "); // Prints: 10 12 14 16 18
+}
+```
 ## Structs
 
 Structs are user definable data types
@@ -172,7 +477,7 @@ Note modifying the instance with `.` will not modify its definiton
 ```swift
 foo.msg = "hey";
 var new_foo = new foo{};
-//msg is stil null
+// msg is stil null
 ```
 
 To construct a struct inside of itself you pass in `Self` in the struct name
@@ -188,7 +493,7 @@ struct foo {
 }
 ```
 
-You can make annonymous struct using `{feild:value}` or `struct {}`
+You can make annonymous struct using `{field:value}` or `struct {}`
 
 ```swift
 var anon1 = {
@@ -197,124 +502,4 @@ var anon1 = {
 var anon2 = struct{
     var a = 10;
 };
-```
-
-### Compound Assignment
-
-In shlang there many ways to assign a variable the most common being `a = 1;`, but there exist shorthands to further facilitate these tasks.
-
-- `+=` assigns the added value of the variable and the value of the expression.
-- `-=` assigns the subtracted value of the variable and value of the expression.
-- `*=` assigns the multiplies value of the variable and value of the expression.
-- `/=` assigns the divided value of the variable and value of the expression.
-- `??=` null coalescing shorthand
-
-## Do expressions
-Do blocks are expressions that evaluate a codeblock.
-
-```swift
-var num = do {
-    var inserted = input();
-    str_to_num(inserted)
-};
-```
-
-## Functions
-
-Shlang has first class functions, meaning you can treat them as any other value.
-Creating a function object can be done with `func`.
-
-```swift
-var foo = func(bar){
-    return bar;
-};
-foo();
-```
-
-On functions the return value will be implicitely `null` if nothing is returned
-
-Defining functions can be done by giving a name to `func`
-
-```swift
-func foo(bar){
-    return bar;
-}
-foo();
-```
-
-
-## Return
-
-`return` is used to return values from functions.
-
-```swift
-func foo() {
-    return 1;
-}
-```
-
-appon a return all other code will be ignored
-
-## If expressions
-
-Ifs are expressions which their block will only be evaluated if a condition is true.
-as if is an expression you can use it in assignment/declaration, turning it into a sort of ternary statement
-
-```swift
-var inp = input();
-var stuff = if inp == "hey"{"heyo!"} else {":("};
-```
-
-you can chain ifs with `else if`
-
-```swift
-var inp = input();
-var stuff = if inp == "hey"{
-    "heyo!"
-} 
-else if inp == "ahoy"{
-    "arggggggg"
-}
-else{
-    ":("
-};
-```
-
-
-
-
-## Loops
-
-Loops are expressions that will continually evaluate a block
-there are 3 types of loops, `while` loops, infinite loops with `loop` and `for` loops
-
-### Break and Continue
-
-`break` and `continue` allow to control the flow of execution of a loop
-
-- `break` stops the loop
-- `continue` continues to the next evaluation of the block ignoring all other code
-
-Note using results or returns will have the same effect as break
-
-### Loop
-
-This loop will run indefinitely.
-
-```rs
-loop {
-    print("hi");
-}
-```
-
-### While
-
-This loop will run while a condition is true.
-
-```swift
-var a = 0;
-while a < 10 {
-    a += 1;
-    print(a);
-}
 ```
