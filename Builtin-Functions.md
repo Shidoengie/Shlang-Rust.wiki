@@ -23,22 +23,25 @@ var b = input();
 - `to_str(val)` converts a value to a string
 - `typeof(val)` returns the type of a value as a string
 ```swift
-
 typeof(1)           # "num"
 typeof(true)        # "bool"
 typeof("s")         # "str"
 typeof(1)           # "num"
 typeof(null)        # "null"
 typeof(println)     # "func"
-typeof(var a = 1)   # "void"
+typeof(@())         # "closure"
+typeof([])          # "struct"
+typeof({a:1})       # "struct"
+typeof(func a{})    # "void"
 ```
 - `wait(secs)` stops execution for a determined ammount of time
 - `time()` returns the ammount of time since the unix epoch
-- `open_file()` opens a file as a string
-- `min(num1,num2)` returns the minimum of the two numbers
-- `max(num1,num2)` returns the maximum of the two numbers
-- `pow(val,power)` returns the number elevated to a certain power ie: `val ^ power`
-- `tan(val)` returns the tangent of a number
-- `sin(val)` returns the sine of a number
-- `cos(val)` returns the cosine of a number
-- `import_var(path,val)` opens the file and returns the specified variable
+- `open_file() -> str` opens a file as a string
+- `min(a,b) -> num` returns the minimum of a and b
+- `max(a,b) -> num` returns the maximum of a and b
+- `pow(val,power) -> num` returns the number elevated to a certain power ie: `val ^ power`
+- `tan(a) -> num` returns the tangent of a number
+- `sin(a) -> num` returns the sine of a number
+- `cos(a) -> num` returns the cosine of a number
+- `log(a:num,b:num) -> num` returns the logarithm of a with base b
+- `import(path:string) -> null` opens the file and imports everything
