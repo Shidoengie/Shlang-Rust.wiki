@@ -270,14 +270,14 @@ main()
 
 Closures capture their scope and instead of accessing the current call scope it will access the captured scope.
 
-Closures are declared like so `$(args){...}` or like so `$(args) ...`
+Closures are declared like so `@(args){...}` or like so `@(args) ...`
 
 ```swift
-var a = $(inc) {
+var a = @(inc) {
     return PI*inc;
 };
 
-var double = $(num) num * 2;
+var double = @(num) num * 2;
 ```
 
 Closures work by copying the captured scope and then storing a reference to that so you could build a incrementor with just closures
@@ -285,7 +285,7 @@ Closures work by copying the captured scope and then storing a reference to that
 ```swift
 func counter(){
     var tally = 0;
-    return $() {
+    return @() {
         tally += 1;
         tally
     }
@@ -308,12 +308,12 @@ However 2 different closures in the same scope will not share the same reference
 func next() {
     var d = 0;
     
-    var a = $() {
+    var a = @() {
         d += 1;
         return d;
     }
 
-    var b = $() {
+    var b = @() {
         d += 1;
         return d;
     }
