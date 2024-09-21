@@ -209,3 +209,10 @@ import("a.shl"); // panics
 - Deletes a variable if it exists
 
 - If it doesnt it will panic unless said otherwise
+
+TO DOCUMENT:
+capture_env()
+rand_num()
+stringify()
+range()
+clone()
